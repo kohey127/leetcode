@@ -12,6 +12,34 @@ https://leetcode.com/problems/reverse-linked-list/
 - "Can the list be empty?" → Yes, 0 nodes is possible.
 - "Should I reverse it in-place, or can I make a new list?" → In-place is better.
 
+> **質問の見つけ方**: 関数の「入力」と「出力」を1つずつ見る。
+>
+> ```
+> reverseList( head )  →  新しい head
+>              ↑                ↑
+>           入力を見る        出力を見る
+> ```
+>
+> | 見る場所 | 自分に問うこと | 出てくる質問 |
+> |---|---|---|
+> | 入力 | 一番小さい入力は何？ | "Can the list be empty?" |
+> | 出力 | 答えをどこに作る？ | "In-place, or a new list?" |
+>
+> **入力**: ふつうのケースから 1 個ずつ減らす（2 → 1 → 0）。
+>
+> ```
+> 2 個:   1 → 2 → null     ← ふつうのケース
+> 1 個:   1 → null         ← 1 個減らす
+> 0 個:   null             ← ここで「来るの？」と気づく
+> ```
+>
+> **出力**: 作り方を 2 つ挙げる。どちらにするかで Space が変わるので、面接官に聞く。
+>
+> ```
+> in-place:  元のノードの矢印を付け替える   → Space O(1)
+> new list:  新しいノードを作り直す         → Space O(n)
+> ```
+
 **Constraints:**
 - 0 to 5000 nodes
 - Node values: -5000 to 5000
