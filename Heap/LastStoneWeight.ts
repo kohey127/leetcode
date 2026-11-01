@@ -38,7 +38,16 @@
 // - 1 <= stones[i] <= 1000
 
 function lastStoneWeight(stones: number[]): number {
-    return 0;
+    const heap = new MaxPriorityQueue<number>();
+    for (const s of stones) heap.enqueue(s);
+
+    while (heap.size() > 1) {
+        const y = heap.dequeue()!;
+        const x = heap.dequeue()!;
+        if (y != x) heap.enqueue(y - x);
+    }
+
+    return heap.size() === 1 ? heap.dequeue()! : 0;
 }
 
 // ============================================

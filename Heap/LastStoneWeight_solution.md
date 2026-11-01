@@ -90,6 +90,90 @@ Show the difference side by side:
 | Take the biggest | Fast | Fast (O(log n)) |
 | Put a new stone back | Must sort again (O(n log n)) | Fast (O(log n)) |
 
+### Why is it called a "heap"?
+
+**Short answer: nobody knows for sure.**
+
+- J. W. J. Williams made the heap in 1964, for Heapsort ("Algorithm 232 - Heapsort"). The name comes from that paper.
+- No record says **why** he chose the word "heap".
+- The word "heap" means **a pile** (山積み), like "a heap of clothes".
+- A common guess: the top is the biggest, and the rest is only roughly in order — like a rough pile. This is a later reading, not his own words.
+
+> 由来の記録は見つからない。「山に似ているから」は後の人の解釈。出典: [Heap (data structure) - Wikipedia](https://en.wikipedia.org/wiki/Heap_(data_structure))
+
+The pile is only a picture, not a real pile. Inside, it is just **one array**.
+
+```
+index:  0  1  2  3  4  5
+data: [ 8, 7, 4, 2, 1, 1 ]
+```
+
+We **read** the array as a tree with one rule:
+
+```
+the two below index i = index 2i+1 and 2i+2
+```
+
+```
+data: [ 8, 7, 4, 2, 1, 1 ]
+        ↓ read it as a tree
+          8        ← index 0: the heaviest (top)
+         / \
+        7   4      ← index 1, 2
+       / \  /
+      2   1 1      ← index 3, 4, 5
+```
+
+The tool in `LastStoneWeight.ts` uses this rule: `const l = 2 * i + 1;` and `const r = 2 * i + 2;`.
+
+There is only one rule:
+
+```
+a stone ≥ the stones right below it
+```
+
+So the top is always the biggest. `dequeue()` just takes the top.
+
+**A pile, not a shelf.** The same stones can make a different pile. Both follow the rule.
+
+```
+     Pile A                 Pile B
+        8                      8
+       / \                    / \
+      7   4                  4   7
+     / \  /                 / \  /
+    2   1 1                1   2 1
+```
+
+Left and right are not in order. Only the top is sure.
+
+| | Sorted array | Heap |
+|---|---|---|
+| Picture | A neat shelf, sorted by weight | A rough pile |
+| Full order | Yes | No |
+| The biggest | At one end | On top |
+| Add one | Sort everything again | Fix the pile a little (O(log n)) |
+
+The heap does not keep the full order. That is why adding and taking are fast. Here we only need the biggest, so this is enough.
+
+**Another name: Priority Queue.** LeetCode calls it `MaxPriorityQueue`.
+
+```
+Priority = how important
+Queue    = a line of people waiting
+
+→ "a line where the most important one goes first"
+```
+
+Like an ER: the sickest patient goes first, not the one who came first.
+
+- **Priority Queue** says what it does (the most important comes out first).
+- **Heap** says how it works inside (a pile with the biggest on top).
+
+Same thing, two names.
+
+(「ヒープメモリ」という言葉もあるが、それはパソコンのメモリの置き場所の名前で、この Heap とは関係ない。)
+
 ## P - Plan（プラン立て）
 
 "First, let me think of the simple way. Each turn, I sort the array and take the last two. But I sort again every turn."
